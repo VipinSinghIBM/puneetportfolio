@@ -166,6 +166,65 @@
             .form-grid { grid-template-columns: 1fr; }
             .hero-title { font-size: 3rem; }
         }
+
+        /* --- MOBILE REFRESH: PASTE THIS AT THE END OF STYLE TAG --- */
+@media screen and (max-width: 992px) {
+    /* Hero Section Fix */
+    .hero { 
+        flex-direction: column !important; 
+        text-align: center !important; 
+        padding-top: 140px !important; 
+        gap: 30px !important;
+    }
+    .hero-content { order: 2; }
+    .hero-image { order: 1; width: 100%; display: flex; justify-content: center; }
+    .image-frame { max-width: 280px; margin: 0 auto; }
+    .hero-title { font-size: 2.5rem !important; }
+    .hero-btns { justify-content: center; flex-direction: column; gap: 15px; }
+    .btn-outline { margin-left: 0 !important; }
+
+    /* Menu Hide */
+    .nav-links { display: none !important; }
+
+    /* FORM MOBILE FIX: 100% WORKING */
+    .form-box { 
+        padding: 25px 15px !important; 
+        width: 100% !important;
+        margin: 0 auto;
+    }
+    .form-grid { 
+        display: block !important; 
+    }
+    .field { 
+        width: 100% !important; 
+        margin-bottom: 20px !important; 
+    }
+    .input-row { 
+        display: block !important; 
+    }
+    .input-row input, .input-row select { 
+        margin-bottom: 15px !important; 
+        width: 100% !important;
+    }
+    .radio-wrap { 
+        flex-direction: row; 
+        flex-wrap: wrap; 
+        gap: 10px; 
+    }
+
+    /* Footer Fix */
+    .footer-grid { 
+        grid-template-columns: 1fr !important; 
+        text-align: center; 
+        gap: 30px;
+    }
+    .footer-socials { justify-content: center; }
+}
+
+@media screen and (max-width: 480px) {
+    .section-title { font-size: 1.8rem !important; }
+    .hero-title { font-size: 2rem !important; }
+}
     </style>
 </head>
 <body>
@@ -281,7 +340,7 @@
                     </div>
                 </div>
             </div>
-            
+
             <div class="flip-card">
                 <div class="flip-inner">
                     <div class="flip-front">
