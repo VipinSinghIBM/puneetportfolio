@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Puneet Tripathi | Elite Property Consultant Lucknow</title>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* --- PREMIUM THEME ENGINE --- */
+        :root {
+            --bg: #0b0b0c;
+            --bg-alt: #161617;
+            --text: #ffffff;
+            --text-dim: #a0a0a0;
+            --gold: #D4AF37;
+            --gold-hover: #F4E0A1;
+            --card-bg: #1c1c1e;
+            --nav-bg: rgba(11, 11, 12, 0.98);
+            --border: #333333;
+            --input-bg: #050505;
+        }
+
+        [data-theme="light"] {
+            --bg: #ffffff;
+            --bg-alt: #f4f4f7;
+            --text: #1a1a1b;
+            --text-dim: #444444;
+            --gold: #b8860b;
+            --gold-hover: #8b6508;
+            --card-bg: #ffffff;
+            --nav-bg: rgba(255, 255, 255, 0.98);
+            --border: #dddddd;
+            --input-bg: #f9f9f9;
+        }
+
+        /* --- RESET & BASE --- */
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; scroll-behavior: smooth; }
+        body { background: var(--bg); color: var(--text); transition: background 0.4s, color 0.4s; overflow-x: hidden; }
+
+        /* --- PROFESSIONAL NAVIGATION --- */
+        nav { position: fixed; width: 100%; top: 0; z-index: 1000; background: var(--nav-bg); border-bottom: 2px solid var(--gold); padding: 15px 0; backdrop-filter: blur(10px); }
+        .nav-container { max-width: 1300px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; padding: 0 30px; }
+        .logo-box { display: flex; align-items: center; gap: 12px; }
+        .main-logo { height: 45px; border-radius: 4px; }
+        .brand-text { line-height: 1; }
+        .brand-text .p-name { font-family: 'Playfair Display'; font-weight: 900; font-size: 1.6rem; color: var(--gold); }
+        .brand-text .p-title { font-size: 0.8rem; letter-spacing: 3px; display: block; color: var(--text-dim); }
+        
+        .nav-links { display: flex; list-style: none; gap: 30px; margin: 0 auto; } /* Center Menu */
+        .nav-links a { text-decoration: none; color: var(--text); font-weight: 500; transition: 0.3s; font-size: 0.95rem; }
+        .nav-links a:hover { color: var(--gold); }
+
+        .nav-right { display: flex; align-items: center; gap: 20px; }
+
+        /* --- THEME TOGGLE DESIGN --- */
+        .theme-switch-wrapper { position: relative; width: 50px; height: 26px; }
+        #theme-toggle { opacity: 0; width: 0; height: 0; }
+        .slider { position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background-color: #333; transition: .4s; border-radius: 34px; border: 1px solid var(--gold); }
+        .slider:before { position: absolute; content: "🌙"; height: 18px; width: 18px; left: 4px; bottom: 3px; background-color: white; transition: .4s; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 10px; }
+        #theme-toggle:checked + .slider { background-color: var(--gold); }
+        #theme-toggle:checked + .slider:before { transform: translateX(24px); content: "☀️"; }
+
+        .glow-btn { background: var(--gold); color: #000; padding: 10px 22px; border-radius: 5px; font-weight: 700; text-decoration: none; transition: 0.3s; box-shadow: 0 0 15px rgba(212, 175, 55, 0.3); }
+        .glow-btn:hover { background: var(--gold-hover); transform: scale(1.05); }
+
+        /* --- TICKER --- */
+        .ticker-wrap { position: fixed; top: 80px; width: 100%; background: #000; padding: 8px 0; z-index: 999; border-bottom: 1px solid #222; }
+        .ticker-move { display: flex; animation: ticker-kf 40s linear infinite; white-space: nowrap; }
+        .ticker-item { color: var(--gold); padding: 0 60px; font-size: 0.85rem; font-weight: 500; }
+        .blink { color: #ff3333; font-weight: 800; animation: blink-kf 1s infinite; margin-right: 8px; }
+        @keyframes ticker-kf { 0% { transform: translateX(100%); } 100% { transform: translateX(-100%); } }
+        @keyframes blink-kf { 50% { opacity: 0; } }
+
+        /* --- HERO SECTION --- */
+        .hero { min-height: 100vh; padding: 180px 10% 80px; display: flex; align-items: center; justify-content: space-between; gap: 60px; }
+        .hero-content { flex: 1.2; }
+        .hero-title { font-family: 'Playfair Display'; font-size: 4.2rem; line-height: 1.1; margin-bottom: 25px; color: var(--text); }
+        .gold-span { color: var(--gold); }
+        .hero-desc { font-size: 1.15rem; color: var(--text-dim); line-height: 1.8; margin-bottom: 40px; }
+        .hero-btns { display: flex; gap: 20px; }
+        .btn-gold { background: var(--gold); color: #000; padding: 16px 35px; border-radius: 5px; text-decoration: none; font-weight: 700; }
+        .btn-outline { border: 2px solid var(--gold); color: var(--gold); padding: 14px 35px; border-radius: 5px; text-decoration: none; font-weight: 700; transition: 0.3s; }
+        .btn-outline:hover { background: var(--gold); color: #000; }
+
+        .hero-image { flex: 0.8; position: relative; }
+        .image-frame { border: 3px solid var(--gold); border-radius: 25px; padding: 15px; position: relative; }
+        .puneet-img { width: 100%; border-radius: 15px; display: block; filter: grayscale(20%); transition: 0.5s; }
+        .image-frame:hover .puneet-img { filter: grayscale(0%); }
+        .exp-badge { position: absolute; top: -20px; right: -20px; background: var(--gold); color: #000; padding: 15px 25px; font-weight: 900; border-radius: 10px; transform: rotate(10deg); box-shadow: 0 10px 20px rgba(0,0,0,0.3); z-index: 10; font-size: 0.9rem; }
+
+        /* --- WHY TRUST SECTION --- */
+        .section-padding { padding: 100px 10%; }
+        .section-title { text-align: center; font-family: 'Playfair Display'; font-size: 3.2rem; margin-bottom: 60px; color: var(--gold); }
+        .why-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 30px; }
+        .why-card { background: var(--card-bg); padding: 45px 30px; border-radius: 20px; border: 1px solid var(--border); text-align: center; transition: 0.4s; }
+        .why-card:hover { transform: translateY(-10px); border-color: var(--gold); box-shadow: 0 15px 30px rgba(0,0,0,0.2); }
+        .why-card i { font-size: 3.5rem; color: var(--gold); margin-bottom: 25px; display: block; }
+        .why-card h3 { font-size: 1.4rem; margin-bottom: 15px; color: var(--text); }
+        .why-card p { color: var(--text-dim); line-height: 1.6; }
+
+        /* --- PROPERTY FLIP CARDS --- */
+        .property-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 35px; }
+        .flip-card { height: 420px; perspective: 1000px; }
+        .flip-inner { position: relative; width: 100%; height: 100%; transition: 0.8s; transform-style: preserve-3d; cursor: pointer; }
+        .flip-card:hover .flip-inner { transform: rotateY(180deg); }
+        .flip-front, .flip-back { position: absolute; width: 100%; height: 100%; backface-visibility: hidden; border-radius: 20px; overflow: hidden; border: 1px solid var(--border); }
+        .flip-front img { width: 100%; height: 100%; object-fit: cover; }
+        .flip-back { background: var(--card-bg); transform: rotateY(180deg); display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 30px; border: 2px solid var(--gold); }
+        .flip-back h3 { color: var(--gold); margin-bottom: 20px; }
+        .flip-back ul { list-style: none; color: var(--text-dim); margin-bottom: 25px; text-align: left; width: 100%; }
+        .flip-back li { margin-bottom: 10px; display: flex; align-items: center; gap: 10px; }
+        .flip-back i { color: var(--gold); font-size: 0.9rem; }
+
+        /* --- TESTIMONIALS MARQUEE --- */
+        .marquee-container { background: var(--bg-alt); padding: 80px 0; overflow: hidden; position: relative; }
+        .marquee-wrapper { display: flex; width: max-content; animation: infinite-scroll 40s linear infinite; }
+        .marquee-wrapper:hover { animation-play-state: paused; }
+        .t-card { width: 380px; background: var(--card-bg); margin: 0 20px; padding: 35px; border-radius: 20px; border-bottom: 5px solid var(--gold); }
+        .t-card p { font-style: italic; color: var(--text-dim); margin-bottom: 20px; font-size: 0.95rem; }
+        .t-info { display: flex; align-items: center; gap: 15px; }
+        .t-info img { width: 55px; height: 55px; border-radius: 50%; border: 2px solid var(--gold); }
+        .t-info h4 { color: var(--text); font-size: 1.1rem; }
+        @keyframes infinite-scroll { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+
+        /* --- ANIMATED CONSULTATION FORM --- */
+        .contact-section { background: var(--bg-alt); padding: 100px 10%; }
+        .form-box { background: var(--card-bg); padding: 60px; border-radius: 30px; border: 1px solid var(--gold); max-width: 900px; margin: 0 auto; box-shadow: 0 20px 50px rgba(0,0,0,0.3); }
+        .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 25px; }
+        .field { display: flex; flex-direction: column; gap: 8px; margin-bottom: 20px; }
+        .field label { font-weight: 600; color: var(--gold); font-size: 0.9rem; }
+        .field input, .field select, .field textarea { padding: 14px; background: var(--input-bg); border: 1px solid var(--border); color: var(--text); border-radius: 8px; outline: none; transition: 0.3s; }
+        .field input:focus { border-color: var(--gold); box-shadow: 0 0 10px rgba(212, 175, 55, 0.2); }
+        .radio-wrap { display: flex; gap: 20px; padding: 10px 0; color: var(--text); }
+        .full-width { grid-column: span 2; }
+        .submit-btn { width: 100%; padding: 18px; background: var(--gold); color: #000; border: none; border-radius: 8px; font-weight: 800; font-size: 1.1rem; cursor: pointer; transition: 0.4s; }
+        .submit-btn:hover { background: var(--gold-hover); transform: translateY(-3px); }
+
+        /* --- FOOTER --- */
+        footer { background: #000; padding: 80px 10% 30px; border-top: 2px solid var(--gold); color: #fff; }
+        .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 50px; margin-bottom: 50px; }
+        .footer-col h3 { color: var(--gold); font-size: 1.5rem; margin-bottom: 25px; font-family: 'Playfair Display'; }
+        .footer-col p { color: #bbb; line-height: 1.7; margin-bottom: 20px; }
+        .footer-col ul { list-style: none; }
+        .footer-col li { margin-bottom: 12px; }
+        .footer-col a { color: #bbb; text-decoration: none; transition: 0.3s; }
+        .footer-col a:hover { color: var(--gold); padding-left: 8px; }
+        .footer-socials { display: flex; gap: 15px; }
+        .footer-socials a { font-size: 1.4rem; color: var(--gold); }
+        .footer-bottom { text-align: center; border-top: 1px solid #222; padding-top: 30px; color: #666; font-size: 0.85rem; }
+
+        /* --- FLOATING ACTION DOCK --- */
+        .action-dock { position: fixed; bottom: 30px; right: 30px; display: flex; flex-direction: column; gap: 15px; z-index: 1001; }
+        .action-dock a { width: 60px; height: 60px; border-radius: 50%; color: #fff; display: flex; align-items: center; justify-content: center; font-size: 1.8rem; text-decoration: none; box-shadow: 0 10px 20px rgba(0,0,0,0.4); transition: 0.3s; }
+        .wa-btn { background: #25D366; }
+        .call-btn { background: #007bff; }
+        .mail-btn { background: #ea4335; }
+        .action-dock a:hover { transform: scale(1.1) rotate(10deg); }
+
+        @media (max-width: 992px) {
+            .hero { flex-direction: column; text-align: center; padding-top: 180px; }
+            .hero-btns { justify-content: center; }
+            .nav-links { display: none; }
+            .form-grid { grid-template-columns: 1fr; }
+            .hero-title { font-size: 3rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="nav-container">
+            <div class="logo-box">
+                <div class="brand-text">
+                    <span class="p-name">PUNEET TRIPATHI</span>
+                    <span class="p-title">ELITE REALTY CONSULTANT</span>
+                </div>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#why-choose">Why Us</a></li>
+                <li><a href="#properties">Properties</a></li>
+                <li><a href="#testimonials">Reviews</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <div class="nav-right">
+                <label class="theme-switch-wrapper">
+                    <input type="checkbox" id="theme-toggle">
+                    <div class="slider"></div>
+                </label>
+                <a href="#contact" class="glow-btn">GET QUOTE</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="ticker-wrap">
+        <div class="ticker-move">
+            <div class="ticker-item"><span class="blink">NEW UPDATE</span> Premium 200 Sq.Yard North-Facing Plot in Ansal API Sector C - Ready for Mutation.</div>
+            <div class="ticker-item"><span class="blink">NEW UPDATE</span> Luxury 4BHK Villa in Sushant Golf City - Limited Inventory Available.</div>
+            <div class="ticker-item"><span class="blink">NEW UPDATE</span> Commercial Shop in Prime Location - High Rental Yield Guaranteed.</div>
+        </div>
+    </div>
+
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1 class="hero-title">Invest in Lucknow's <br><span class="gold-span">Prime Locations</span></h1>
+            <p class="hero-desc">Direct dealer in <strong>Ansal API</strong> and <strong>Sushant Golf City</strong>. 100% Legal Transparency, Verified Paperwork, and Post-Sale Support for every client.</p>
+            <div class="hero-btns">
+                <a href="#contact" class="btn-gold">Direct Consultation</a>
+                <a href="#properties" class="btn-outline">View Listings</a>
+            </div>
+        </div>
+        <div class="hero-image">
+            <div class="image-frame">
+                <img src="img/puneet.jpeg" alt="Puneet Tripathi" class="puneet-img" onerror="this.src='https://via.placeholder.com/500x600/111/D4AF37?text=Puneet+Tripathi'">
+                <div class="exp-badge">10+ YEARS EXPERIENCE</div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-padding" id="why-choose">
+        <h2 class="section-title">Why Trust Puneet Tripathi?</h2>
+        <div class="why-grid">
+            <div class="why-card">
+                <i class="fas fa-handshake"></i>
+                <h3>Resale Guarantee</h3>
+                <p>Hassle-free resale and lease support for all our investors from day one.</p>
+            </div>
+            <div class="why-card">
+                <i class="fas fa-file-contract"></i>
+                <h3>Clear Transparency</h3>
+                <p>Zero hidden charges and 100% verified legal documentation for all properties.</p>
+            </div>
+            <div class="why-card">
+                <i class="fas fa-chess-knight"></i>
+                <h3>Local Mastery</h3>
+                <p>Deep inner-circle knowledge of Ansal API and Golf City blocks and pricing.</p>
+            </div>
+            <div class="why-card">
+                <i class="fas fa-headset"></i>
+                <h3>End-to-End Support</h3>
+                <p>We assist in mutation, possession, and legal formalities until the keys are yours.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-padding" id="properties" style="background: var(--bg-alt);">
+        <h2 class="section-title">Elite Portfolio</h2>
+        <div class="property-grid">
+            <div class="flip-card">
+                <div class="flip-inner">
+                    <div class="flip-front">
+                        <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=600" alt="Villa">
+                    </div>
+                    <div class="flip-back">
+                        <h3>Luxury Villa</h3>
+                        <ul>
+                            <li><i class="fas fa-check"></i> 3200 Sq.Ft | 4BHK</li>
+                            <li><i class="fas fa-check"></i> Sushant Golf City</li>
+                            <li><i class="fas fa-check"></i> Facing: North-East</li>
+                        </ul>
+                        <a href="#contact" class="btn-gold" style="padding:10px 20px;">Interested</a>
+                    </div>
+                </div>
+            </div>
+            <div class="flip-card">
+                <div class="flip-inner">
+                    <div class="flip-front">
+                        <img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=600" alt="Plot">
+                    </div>
+                    <div class="flip-back">
+                        <h3>Premium Plot</h3>
+                        <ul>
+                            <li><i class="fas fa-check"></i> 2152 Sq.Ft</li>
+                            <li><i class="fas fa-check"></i> Ansal API Sector C</li>
+                            <li><i class="fas fa-check"></i> Wide 12M Road</li>
+                        </ul>
+                        <a href="#contact" class="btn-gold" style="padding:10px 20px;">Interested</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="flip-card">
+                <div class="flip-inner">
+                    <div class="flip-front">
+                        <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=600" alt="Commercial">
+                    </div>
+                    <div class="flip-back">
+                        <h3>Commercial Shop</h3>
+                        <ul>
+                            <li><i class="fas fa-check"></i> Prime Market Area</li>
+                            <li><i class="fas fa-check"></i> High Rental Yield</li>
+                            <li><i class="fas fa-check"></i> Possession Ready</li>
+                        </ul>
+                        <a href="#contact" class="btn-gold" style="padding:10px 20px;">Interested</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flip-card">
+                <div class="flip-inner">
+                    <div class="flip-front">
+                        <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=600" alt="Commercial">
+                    </div>
+                    <div class="flip-back">
+                        <h3>Commercial Shop</h3>
+                        <ul>
+                            <li><i class="fas fa-check"></i> Prime Market Area</li>
+                            <li><i class="fas fa-check"></i> High Rental Yield</li>
+                            <li><i class="fas fa-check"></i> Possession Ready</li>
+                        </ul>
+                        <a href="#contact" class="btn-gold" style="padding:10px 20px;">Interested</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flip-card">
+                <div class="flip-inner">
+                    <div class="flip-front">
+                        <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=600" alt="Commercial">
+                    </div>
+                    <div class="flip-back">
+                        <h3>Commercial Shop</h3>
+                        <ul>
+                            <li><i class="fas fa-check"></i> Prime Market Area</li>
+                            <li><i class="fas fa-check"></i> High Rental Yield</li>
+                            <li><i class="fas fa-check"></i> Possession Ready</li>
+                        </ul>
+                        <a href="#contact" class="btn-gold" style="padding:10px 20px;">Interested</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flip-card">
+                <div class="flip-inner">
+                    <div class="flip-front">
+                        <img src="https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?w=600" alt="Flat">
+                    </div>
+                    <div class="flip-back">
+                        <h3>Luxury Apartment</h3>
+                        <ul>
+                            <li><i class="fas fa-check"></i> 3 BHK + Servant</li>
+                            <li><i class="fas fa-check"></i> Gated Security</li>
+                            <li><i class="fas fa-check"></i> 24/7 Power Backup</li>
+                        </ul>
+                        <a href="#contact" class="btn-gold" style="padding:10px 20px;">Interested</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="marquee-container" id="testimonials">
+        <h2 class="section-title">Investor Experiences</h2>
+        <div class="marquee-wrapper" id="marquee-list">
+            <div class="t-card">
+                <div class="stars" style="color:var(--gold); margin-bottom:10px;">★★★★★</div>
+                <p>"Best deals in Ansal API. Puneet ji is very clear with paperwork. Highly professional."</p>
+                <div class="t-info">
+                    <img src="https://i.pravatar.cc/100?u=1" alt="user">
+                    <div><h4>Ravi Sharma</h4><span>NRI Investor</span></div>
+                </div>
+            </div>
+            <div class="t-card">
+                <div class="stars" style="color:var(--gold); margin-bottom:10px;">★★★★★</div>
+                <p>"Got my dream villa in Golf City. Transparency level was 100%."</p>
+                <div class="t-info">
+                    <img src="https://i.pravatar.cc/100?u=2" alt="user">
+                    <div><h4>Anjali Verma</h4><span>Homeowner</span></div>
+                </div>
+            </div>
+            <div class="t-card">
+                <div class="stars" style="color:var(--gold); margin-bottom:10px;">★★★★★</div>
+                <p>"Very reliable person. He handled everything personally."</p>
+                <div class="t-info">
+                    <img src="https://i.pravatar.cc/100?u=3" alt="user">
+                    <div><h4>Vikram Srivastav</h4><span>Business Owner</span></div>
+                </div>
+            </div>
+            <div class="t-card">
+                <div class="stars" style="color:var(--gold); margin-bottom:10px;">★★★★★</div>
+                <p>"The best resale support I have seen in Lucknow."</p>
+                <div class="t-info">
+                    <img src="https://i.pravatar.cc/100?u=4" alt="user">
+                    <div><h4>Sanjay Das</h4><span>Govt. Employee</span></div>
+                </div>
+            </div>
+            <div class="t-card">
+                <div class="stars" style="color:var(--gold); margin-bottom:10px;">★★★★★</div>
+                <p>"Direct dealing, no hidden charges. Genuine consultant."</p>
+                <div class="t-info">
+                    <img src="https://i.pravatar.cc/100?u=5" alt="user">
+                    <div><h4>Mohit Khan</h4><span>Property Investor</span></div>
+                </div>
+            </div>
+            <div class="t-card">
+                <div class="stars" style="color:var(--gold); margin-bottom:10px;">★★★★★</div>
+                <p>"Deep knowledge of Ansal blocks. Saved me from a bad deal."</p>
+                <div class="t-info">
+                    <img src="https://i.pravatar.cc/100?u=6" alt="user">
+                    <div><h4>Sunil Yadav</h4><span>Local Resident</span></div>
+                </div>
+            </div>
+            <div class="t-card">
+                <div class="stars" style="color:var(--gold); margin-bottom:10px;">★★★★★</div>
+                <p>"Post-sale mutation help was exceptional. Puneet is a man of his word."</p>
+                <div class="t-info">
+                    <img src="https://i.pravatar.cc/100?u=7" alt="user">
+                    <div><h4>Dr. Rajesh</h4><span>Medical Surgeon</span></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="contact-section" id="contact">
+        <div class="form-box">
+            <h2 class="section-title">Elite Consultation Form</h2>
+            <form id="leadForm">
+                <div class="form-grid">
+                    <div class="field">
+                        <label>Full Name</label>
+                        <input type="text" name="name" placeholder="John Doe" required>
+                    </div>
+                    <div class="field">
+                        <label>Mobile Number</label>
+                        <input type="tel" name="mobile" placeholder="7275773445" required>
+                    </div>
+                    <div class="field">
+                        <label>Gender</label>
+                        <div class="radio-wrap">
+                            <label><input type="radio" name="sex" value="Male" checked> Male</label>
+                            <label><input type="radio" name="sex" value="Female"> Female</label>
+                            <label><input type="radio" name="sex" value="Transgender"> Other</label>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <label>Email Address</label>
+                        <input type="email" name="email" placeholder="example@mail.com" required>
+                    </div>
+                    <div class="field">
+                        <label>Property Interest</label>
+                        <select name="property_type">
+                            <option>Investment Plot</option>
+                            <option>Dream House</option>
+                            <option>Individual Villa</option>
+                            <option>Commercial Space</option>
+                            <option>Rental Income Property</option>
+                        </select>
+                    </div>
+                    <div class="field">
+                        <label>Budget to Invest</label>
+                        <input type="text" name="budget" placeholder="e.g. 60L - 1.2Cr">
+                    </div>
+                    <div class="field">
+                        <label>Are you looking for Installments?</label>
+                        <div class="radio-wrap">
+                            <label><input type="radio" name="installment" value="Yes"> Yes</label>
+                            <label><input type="radio" name="installment" value="No" checked> No</label>
+                        </div>
+                    </div>
+                    <div class="field full-width">
+                        <label>Specific Remarks</label>
+                        <textarea name="remarks" placeholder="I am looking for a park-facing plot only..."></textarea>
+                    </div>
+                </div>
+                <button type="submit" class="submit-btn">SEND DATA TO PUNEET <i class="fas fa-paper-plane"></i></button>
+            </form>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h3>Puneet Tripathi</h3>
+                <p>Lucknow's most trusted partner for premium properties. Specializing in Ansal API and Sushant Golf City with 10+ years of excellence.</p>
+                <div class="footer-socials">
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-linkedin"></i></a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#why-choose">Why Us</a></li>
+                    <li><a href="#properties">Properties</a></li>
+                    <li><a href="#testimonials">Reviews</a></li>
+                    <li><a href="#contact">Consultation</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h3>Contact Info</h3>
+                <p><i class="fas fa-phone" style="color:var(--gold); margin-right:10px;"></i> +91 7275773445</p>
+                <p><i class="fas fa-phone" style="color:var(--gold); margin-right:10px;"></i> +91 9450123456</p>
+                <p><i class="fas fa-envelope" style="color:var(--gold); margin-right:10px;"></i> contact@puneettripathi.com</p>
+                <p><i class="fas fa-map-marker-alt" style="color:var(--gold); margin-right:10px;"></i> Ansal API, Lucknow, UP</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            &copy; 2026 PT Elite Property Solutions | All Rights Reserved.
+        </div>
+    </footer>
+
+    <div class="action-dock">
+        <a href="https://wa.me/917275773445" class="wa-btn"><i class="fab fa-whatsapp"></i></a>
+        <a href="tel:+919450123456" class="call-btn"><i class="fas fa-phone-alt"></i></a>
+        <a href="mailto:contact@puneettripathi.com" class="mail-btn"><i class="fas fa-envelope"></i></a>
+    </div>
+
+    <script>
+        // 1. THEME SWITCHER LOGIC
+        const themeToggle = document.querySelector('#theme-toggle');
+        const body = document.documentElement;
+
+        themeToggle.addEventListener('change', () => {
+            if (themeToggle.checked) {
+                body.setAttribute('data-theme', 'light');
+                localStorage.setItem('p-theme', 'light');
+            } else {
+                body.setAttribute('data-theme', 'dark');
+                localStorage.setItem('p-theme', 'dark');
+            }
+        });
+
+        // Load saved theme
+        const savedTheme = localStorage.getItem('p-theme');
+        if (savedTheme === 'light') {
+            body.setAttribute('data-theme', 'light');
+            themeToggle.checked = true;
+        }
+
+        // 2. SEAMLESS MARQUEE CLONER
+        const marquee = document.getElementById('marquee-list');
+        marquee.innerHTML += marquee.innerHTML;
+
+        // 3. FORM AUTOMATION (GOOGLE SHEET)
+        const scriptURL = 'YOUR_GOOGLE_APPS_SCRIPT_URL_HERE';
+        const form = document.forms['leadForm'];
+
+        form.addEventListener('submit', e => {
+            e.preventDefault();
+            const btn = form.querySelector('.submit-btn');
+            btn.innerText = 'SYNCING DATA...';
+            btn.disabled = true;
+
+            fetch(scriptURL, { method: 'POST', body: new FormData(form)})
+                .then(response => {
+                    alert('Success! Puneet Tripathi ji will contact you soon.');
+                    form.reset();
+                    btn.innerHTML = 'SEND DATA TO PUNEET <i class="fas fa-paper-plane"></i>';
+                    btn.disabled = false;
+                })
+                .catch(error => {
+                    console.error('Error!', error.message);
+                    btn.disabled = false;
+                });
+        });
+    </script>
+
+</body>
+</html>
